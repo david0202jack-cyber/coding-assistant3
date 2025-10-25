@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>새 주식 추가</title>
+    <style>
+        form { width: 300px; margin: 20px 0; }
+        label, input { display: block; width: 100%; margin-bottom: 10px; }
+        input[type="submit"] { background-color: #007bff; color: white; border: none; padding: 10px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>새 주식 추가</h1>
+    <form action="{{ url_for('add') }}" method="post">
+        <label for="name">종목명:</label>
+        <input type="text" id="name" name="name" required>
+        
+        <label for="code">종목코드:</label>
+        <input type="text" id="code" name="code" required>
+        
+        <label for="price">현재가:</label>
+        <input type="number" id="price" name="price" required>
+        
+        <label for="change">등락률 (%):</label>
+        <input type="number" step="0.1" id="change" name="change" required>
+        
+        <input type="submit" value="추가">
+    </form>
+    <a href="{{ url_for('index') }}">목록으로 돌아가기</a>
+</body>
+</html>

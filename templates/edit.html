@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>주식 정보 수정</title>
+    <style>
+        form { width: 300px; margin: 20px 0; }
+        label, input { display: block; width: 100%; margin-bottom: 10px; }
+        input[type="submit"] { background-color: #007bff; color: white; border: none; padding: 10px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>주식 정보 수정</h1>
+    <form action="{{ url_for('edit', row_index=row_index) }}" method="post">
+        <label for="name">종목명:</label>
+        <input type="text" id="name" name="name" value="{{ stock.종목명 }}" required>
+        
+        <label for="code">종목코드:</label>
+        <input type="text" id="code" name="code" value="{{ stock.종목코드 }}" required>
+        
+        <label for="price">현재가:</label>
+        <input type="number" id="price" name="price" value="{{ stock.현재가 }}" required>
+        
+        <label for="change">등락률 (%):</label>
+        <input type="number" step="0.1" id="change" name="change" value="{{ stock.등락률 }}" required>
+        
+        <input type="submit" value="수정">
+    </form>
+    <a href="{{ url_for('index') }}">목록으로 돌아가기</a>
+</body>
+</html>
